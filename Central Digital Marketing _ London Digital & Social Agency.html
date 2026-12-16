@@ -1,0 +1,2211 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Central Digital Marketing | London Digital &amp; Social Agency</title>
+  <meta name="description" content="A 21st century advertising agency based in Covent Garden, City of London—connecting customers to your brand through social media management, paid social, and digital marketing." />
+
+  <!-- Google Fonts: Plus Jakarta Sans (Headings) & Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN SYSTEM & ROOT TOKENS
+       ========================================================================== */
+    :root {
+      --bg-primary: #FFFFFF;
+      --bg-secondary: #F8FAFC;
+      --bg-dark: #0B1120;
+      --surface-card: #FFFFFF;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --accent-primary: #1D4ED8;
+      --accent-hover: #1E40AF;
+      --accent-soft: #EFF6FF;
+      --border-subtle: #E2E8F0;
+
+      /* Typography */
+      --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      /* Elevation & Radius */
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 4px 16px -2px rgba(15, 23, 42, 0.05), 0 2px 6px -1px rgba(15, 23, 42, 0.03);
+      --shadow-md: 0 12px 32px -4px rgba(15, 23, 42, 0.08), 0 4px 12px -2px rgba(15, 23, 42, 0.04);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-pill: 9999px;
+
+      /* Layout */
+      --container-max: 1200px;
+      --nav-height: 76px;
+      --transition-fast: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+      --transition-smooth: 320ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE STYLES
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--nav-height) + 24px);
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-heading);
+      color: var(--text-primary);
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    /* ==========================================================================
+       3. LAYOUT UTILITIES & TYPOGRAPHY HELPERS
+       ========================================================================== */
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding-inline: 2.25rem;
+      }
+    }
+
+    .section {
+      padding-block: 5.5rem;
+    }
+
+    @media (min-width: 992px) {
+      .section {
+        padding-block: 7rem;
+      }
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-heading);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-primary);
+      margin-bottom: 0.875rem;
+    }
+
+    .section-header {
+      max-width: 680px;
+      margin-bottom: 3.5rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.875rem, 3.4vw, 2.75rem);
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .section-lead {
+      font-size: 1.0625rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-family: var(--font-heading);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      padding: 0.8125rem 1.5rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background-color: var(--accent-primary);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(29, 78, 216, 0.22);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(29, 78, 216, 0.28);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      border-color: var(--border-subtle);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-secondary);
+      border-color: #CBD5E1;
+    }
+
+    .btn-sm {
+      font-size: 0.875rem;
+      padding: 0.625rem 1.25rem;
+    }
+
+    /* ==========================================================================
+       4. STICKY GLASSMORPHIC NAVBAR
+       ========================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--nav-height);
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+      transition: box-shadow var(--transition-fast);
+    }
+
+    .navbar.scrolled {
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-family: var(--font-heading);
+      font-size: 1.0625rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 0.6875rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    @media (min-width: 960px) {
+      .nav-links {
+        display: flex;
+      }
+    }
+
+    .nav-link {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color var(--transition-fast);
+      position: relative;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--accent-primary);
+    }
+
+    .nav-actions {
+      display: none;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    @media (min-width: 960px) {
+      .nav-actions {
+        display: flex;
+      }
+    }
+
+    /* Mobile Menu Button */
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    @media (min-width: 960px) {
+      .menu-toggle {
+        display: none;
+      }
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer {
+      position: fixed;
+      inset: var(--nav-height) 0 0 0;
+      background: var(--bg-primary);
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-top: 1px solid var(--border-subtle);
+      transform: translateY(-8px);
+      opacity: 0;
+      visibility: hidden;
+      transition: all var(--transition-smooth);
+      z-index: 99;
+    }
+
+    .mobile-drawer.open {
+      transform: translateY(0);
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .mobile-nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .mobile-nav-link {
+      display: block;
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      font-weight: 600;
+      padding: 0.875rem 0.5rem;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+    }
+
+    .mobile-nav-link:hover {
+      color: var(--accent-primary);
+    }
+
+    /* ==========================================================================
+       5. HERO SECTION & ARCHITECTURAL PROOF STRIP
+       ========================================================================== */
+    .hero {
+      position: relative;
+      padding-top: 4.5rem;
+      padding-bottom: 5rem;
+      background:
+        radial-gradient(circle at 82% 14%, rgba(29, 78, 216, 0.055) 0%, transparent 48%),
+        linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    @media (min-width: 992px) {
+      .hero {
+        padding-top: 6rem;
+        padding-bottom: 6rem;
+      }
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    @media (min-width: 992px) {
+      .hero-grid {
+        grid-template-columns: 1.25fr 0.75fr;
+        gap: 4rem;
+      }
+    }
+
+    .location-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.4rem 0.9rem;
+      border-radius: var(--radius-pill);
+      background-color: var(--accent-soft);
+      border: 1px solid #DBEAFE;
+      color: var(--accent-primary);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.2);
+    }
+
+    .hero-title {
+      font-size: clamp(2.25rem, 4.6vw, 3.625rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      margin-bottom: 1.375rem;
+    }
+
+    .hero-title span {
+      color: var(--accent-primary);
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.0625rem, 1.4vw, 1.1875rem);
+      color: var(--text-secondary);
+      max-width: 620px;
+      line-height: 1.68;
+      margin-bottom: 2.25rem;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.875rem;
+    }
+
+    /* Executive Agency Snapshot Card (Right Hero Column) */
+    .hero-aside-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .aside-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 1.125rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .aside-label {
+      font-family: var(--font-heading);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .aside-badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent-primary);
+      background: var(--accent-soft);
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--radius-pill);
+    }
+
+    .aside-metric-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .aside-metric-value {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.1;
+      margin-bottom: 0.25rem;
+    }
+
+    .aside-metric-desc {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    .aside-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+
+    .aside-list-item {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    .aside-list-item svg {
+      color: var(--accent-primary);
+      flex-shrink: 0;
+    }
+
+    /* 3-Column Architectural Proof Strip */
+    .proof-strip {
+      margin-top: 4rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    @media (min-width: 768px) {
+      .proof-strip {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .proof-item {
+      padding: 1.625rem 1.75rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .proof-item:last-child {
+      border-bottom: none;
+    }
+
+    @media (min-width: 768px) {
+      .proof-item {
+        border-bottom: none;
+        border-right: 1px solid var(--border-subtle);
+      }
+      .proof-item:last-child {
+        border-right: none;
+      }
+    }
+
+    .proof-title {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .proof-desc {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       6. SERVICES SECTION (#services)
+       ========================================================================== */
+    .services-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .filter-pill {
+      padding: 0.5rem 1rem;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-primary);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .filter-pill:hover {
+      border-color: #CBD5E1;
+      color: var(--text-primary);
+    }
+
+    .filter-pill.active {
+      background: var(--text-primary);
+      border-color: var(--text-primary);
+      color: #FFFFFF;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 900px) {
+      .services-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.75rem;
+      }
+    }
+
+    .service-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-xs);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .service-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: #CBD5E1;
+    }
+
+    .service-card.dimmed {
+      opacity: 0.42;
+    }
+
+    .service-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.75rem;
+    }
+
+    .service-number {
+      font-family: var(--font-heading);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--accent-primary);
+      background: var(--accent-soft);
+      padding: 0.3rem 0.7rem;
+      border-radius: var(--radius-pill);
+    }
+
+    .service-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-primary);
+    }
+
+    .service-title {
+      font-size: 1.3125rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .service-desc {
+      font-size: 0.9375rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Expandable Deliverables Drawer inside Card */
+    .deliverables-panel {
+      display: none;
+      padding-top: 1.125rem;
+      margin-bottom: 1.25rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .deliverables-panel.open {
+      display: block;
+      animation: fadeSlideDown 220ms ease-out;
+    }
+
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .deliverables-heading {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 0.65rem;
+    }
+
+    .deliverables-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .deliverables-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    .deliverables-list li::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent-primary);
+      margin-top: 0.55rem;
+      flex-shrink: 0;
+    }
+
+    .service-footer {
+      padding-top: 1.125rem;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .deliverables-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: none;
+      border: none;
+      font-family: var(--font-heading);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--accent-primary);
+      cursor: pointer;
+      padding: 0.25rem 0;
+    }
+
+    .deliverables-toggle:hover {
+      color: var(--accent-hover);
+    }
+
+    .deliverables-toggle svg {
+      transition: transform var(--transition-fast);
+    }
+
+    .deliverables-toggle[aria-expanded="true"] svg {
+      transform: rotate(180deg);
+    }
+
+    /* ==========================================================================
+       7. CLIENT RESULTS & TESTIMONIALS (#results)
+       ========================================================================== */
+    .results-section {
+      background-color: var(--bg-secondary);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+
+    @media (min-width: 860px) {
+      .testimonials-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .testimonial-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 2.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .testimonial-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .metric-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.375rem 0.875rem;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      border: 1px solid #DBEAFE;
+      color: var(--accent-primary);
+      font-family: var(--font-heading);
+      font-size: 0.8125rem;
+      font-weight: 700;
+    }
+
+    .star-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.2rem;
+      color: var(--accent-primary);
+    }
+
+    .testimonial-quote {
+      font-size: 1.0625rem;
+      line-height: 1.7;
+      color: var(--text-primary);
+      margin-bottom: 2rem;
+      font-weight: 400;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 0.875rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .avatar-monogram {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--text-primary);
+      color: #FFFFFF;
+      font-family: var(--font-heading);
+      font-size: 0.875rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .author-name {
+      font-family: var(--font-heading);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .author-sector {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       8. HOW WE WORK / PROCESS (#process)
+       ========================================================================== */
+    .process-section {
+      background-color: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 640px) {
+      .process-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .process-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .process-step {
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+      position: relative;
+    }
+
+    .step-num {
+      display: inline-block;
+      font-family: var(--font-heading);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--accent-primary);
+      margin-bottom: 1rem;
+      letter-spacing: 0.04em;
+    }
+
+    .step-title {
+      font-size: 1.0625rem;
+      font-weight: 700;
+      margin-bottom: 0.625rem;
+    }
+
+    .step-desc {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* ==========================================================================
+       9. ABOUT CDM — CITY OF LONDON (#about)
+       ========================================================================== */
+    .about-dark {
+      background-color: var(--bg-dark);
+      color: #FFFFFF;
+    }
+
+    .about-dark .eyebrow {
+      color: #60A5FA;
+    }
+
+    .about-dark .section-title {
+      color: #FFFFFF;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    @media (min-width: 960px) {
+      .about-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 4rem;
+      }
+    }
+
+    .about-copy {
+      color: #CBD5E1;
+      font-size: 1.0625rem;
+      line-height: 1.75;
+      margin-bottom: 1.5rem;
+    }
+
+    .about-pillars {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-top: 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    @media (min-width: 600px) {
+      .about-pillars {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .pillar-title {
+      font-family: var(--font-heading);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 0.25rem;
+    }
+
+    .pillar-text {
+      font-size: 0.875rem;
+      color: #94A3B8;
+    }
+
+    /* Studio Location Card with Architectural Covent Garden Grid SVG */
+    .studio-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .studio-map-graphic {
+      position: relative;
+      height: 210px;
+      background: #0F172A;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+
+    .studio-map-graphic svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .studio-card-body {
+      padding: 1.75rem;
+    }
+
+    .studio-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #60A5FA;
+      margin-bottom: 0.5rem;
+    }
+
+    .studio-address {
+      font-family: var(--font-heading);
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: #FFFFFF;
+      line-height: 1.45;
+      margin-bottom: 0.75rem;
+    }
+
+    .studio-meta {
+      font-size: 0.875rem;
+      color: #94A3B8;
+    }
+
+    /* ==========================================================================
+       10. CONTACT & CONSULTATION SECTION (#contact)
+       ========================================================================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+
+    @media (min-width: 960px) {
+      .contact-grid {
+        grid-template-columns: 0.95fr 1.05fr;
+        gap: 4rem;
+        align-items: start;
+      }
+    }
+
+    .contact-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .contact-item-card {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.25rem 1.375rem;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      transition: border-color var(--transition-fast);
+    }
+
+    .contact-item-card:hover {
+      border-color: #CBD5E1;
+    }
+
+    .contact-item-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .contact-icon-wrap {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-primary);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-primary);
+      flex-shrink: 0;
+    }
+
+    .contact-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 0.2rem;
+    }
+
+    .contact-value {
+      font-family: var(--font-heading);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    .contact-value a:hover {
+      color: var(--accent-primary);
+    }
+
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.375rem 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--bg-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      flex-shrink: 0;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+    }
+
+    .copy-btn.copied {
+      background: var(--accent-soft);
+      border-color: #BFDBFE;
+      color: var(--accent-primary);
+    }
+
+    /* Elevated Inquiry Form Card */
+    .form-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    @media (min-width: 640px) {
+      .form-card {
+        padding: 2.5rem;
+      }
+    }
+
+    .form-title {
+      font-size: 1.375rem;
+      font-weight: 700;
+      margin-bottom: 0.375rem;
+    }
+
+    .form-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.75rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.125rem;
+    }
+
+    @media (min-width: 600px) {
+      .form-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .form-group {
+      margin-bottom: 1.125rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.45rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.75rem 0.95rem;
+      font-size: 0.9375rem;
+      color: var(--text-primary);
+      background: var(--bg-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+
+    .form-control.error {
+      border-color: #DC2626;
+    }
+
+    .error-msg {
+      display: none;
+      font-size: 0.78rem;
+      color: #DC2626;
+      margin-top: 0.35rem;
+    }
+
+    .error-msg.visible {
+      display: block;
+    }
+
+    textarea.form-control {
+      min-height: 112px;
+      resize: vertical;
+    }
+
+    /* Form Confirmation State */
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 2.25rem 1rem;
+    }
+
+    .form-success.visible {
+      display: block;
+      animation: fadeSlideDown 260ms ease-out;
+    }
+
+    .success-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+
+    /* ==========================================================================
+       11. EXECUTIVE FOOTER
+       ========================================================================== */
+    .footer {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 4.5rem;
+      padding-bottom: 2.5rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    @media (min-width: 860px) {
+      .footer-grid {
+        grid-template-columns: 1.4fr 0.8fr 1fr;
+        gap: 3rem;
+      }
+    }
+
+    .footer-tagline {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      max-width: 340px;
+      margin-top: 1rem;
+      line-height: 1.65;
+    }
+
+    .footer-heading {
+      font-family: var(--font-heading);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .footer-links a {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      transition: color var(--transition-fast);
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-primary);
+    }
+
+    .footer-contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .footer-bottom {
+      padding-top: 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       12. SCROLL REVEAL ANIMATIONS
+       ========================================================================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 480ms cubic-bezier(0.16, 1, 0.3, 1), transform 480ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       STICKY GLASSMORPHIC NAVBAR
+       ======================================================================== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand" aria-label="Central Digital Marketing Home">
+        <!-- Geometric CDM Monogram SVG -->
+        <svg class="brand-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="#0F172A"/>
+          <path d="M16.5 13.5C13.7386 13.5 11.5 15.7386 11.5 18.5V21.5C11.5 24.2614 13.7386 26.5 16.5 26.5H18.5" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M21.5 13.5H24C26.7614 13.5 29 15.7386 29 18.5V21.5C29 24.2614 26.7614 26.5 24 26.5H21.5V13.5Z" stroke="#60A5FA" stroke-width="2.4" stroke-linejoin="round"/>
+          <circle cx="17.5" cy="20" r="1.75" fill="#1D4ED8"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">Central Digital Marketing</span>
+          <span class="brand-sub">City of London</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#results" class="nav-link">Client Results</a>
+        <a href="#process" class="nav-link">Process</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#contact" class="btn btn-primary btn-sm">Book a Consultation</a>
+      </div>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <nav class="mobile-nav-list" aria-label="Mobile Navigation">
+      <a href="#services" class="mobile-nav-link">Services</a>
+      <a href="#results" class="mobile-nav-link">Client Results</a>
+      <a href="#process" class="mobile-nav-link">Process</a>
+      <a href="#about" class="mobile-nav-link">About</a>
+      <a href="#contact" class="mobile-nav-link">Contact</a>
+    </nav>
+    <div>
+      <a href="#contact" class="btn btn-primary" style="width: 100%;" id="mobileCta">Book a Consultation</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- ======================================================================
+         HERO SECTION
+         ====================================================================== -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="reveal">
+            <div class="location-pill">
+              <span class="status-dot" aria-hidden="true"></span>
+              Covent Garden, City of London
+            </div>
+            <h1 class="hero-title">
+              A 21st century advertising agency, <span>connecting customers</span> to your brand.
+            </h1>
+            <p class="hero-subtitle">
+              We are a specialist digital agency based in the City of London—combining strategic social media, precision paid acquisition, and full-funnel digital marketing to turn attention into measurable revenue.
+            </p>
+            <div class="hero-cta-group">
+              <a href="#contact" class="btn btn-primary">
+                Start Your Growth Plan
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+              <a href="#services" class="btn btn-secondary">Explore Services</a>
+            </div>
+          </div>
+
+          <!-- Executive Agency Snapshot Card -->
+          <aside class="hero-aside-card reveal" aria-label="Agency Performance Summary">
+            <div class="aside-header">
+              <span class="aside-label">Agency Benchmark</span>
+              <span class="aside-badge">WC2H London</span>
+            </div>
+            <div class="aside-metric-box">
+              <div class="aside-metric-value">2.0x Revenue</div>
+              <div class="aside-metric-desc">Verified 6-month client turnover acceleration</div>
+            </div>
+            <ul class="aside-list">
+              <li class="aside-list-item">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Social Media Management &amp; Paid Social</span>
+              </li>
+              <li class="aside-list-item">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Online Sales &amp; Local Store Footfall</span>
+              </li>
+              <li class="aside-list-item">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Direct, Responsive Account Partnership</span>
+              </li>
+            </ul>
+          </aside>
+        </div>
+
+        <!-- 3-Column Architectural Proof Strip -->
+        <div class="proof-strip reveal" role="region" aria-label="Key Credentials">
+          <div class="proof-item">
+            <div class="proof-title">2x Turnover</div>
+            <div class="proof-desc">Verified 6-month client growth benchmark</div>
+          </div>
+          <div class="proof-item">
+            <div class="proof-title">Weekly Updates</div>
+            <div class="proof-desc">Transparent, proactive campaign reporting</div>
+          </div>
+          <div class="proof-item">
+            <div class="proof-title">London WC2H</div>
+            <div class="proof-desc">Based in Covent Garden, serving UK brands</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SERVICES SECTION (#services)
+         ====================================================================== -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow">OUR CAPABILITIES</div>
+          <h2 class="section-title">Focused digital disciplines built for commercial growth.</h2>
+          <p class="section-lead">
+            Every campaign is engineered around customer acquisition—bridging brand authority across social channels with measurable conversion performance.
+          </p>
+        </div>
+
+        <div class="services-toolbar reveal">
+          <div class="filter-pills" role="group" aria-label="Filter service focus">
+            <button type="button" class="filter-pill active" data-filter="all">All Disciplines (3)</button>
+            <button type="button" class="filter-pill" data-filter="organic">Brand &amp; Community</button>
+            <button type="button" class="filter-pill" data-filter="paid">Paid Acquisition</button>
+            <button type="button" class="filter-pill" data-filter="growth">Full-Funnel Growth</button>
+          </div>
+        </div>
+
+        <div class="services-grid">
+          <!-- Service 01 -->
+          <article class="service-card reveal" data-category="organic">
+            <div>
+              <div class="service-top">
+                <span class="service-number">01</span>
+                <div class="service-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                  </svg>
+                </div>
+              </div>
+              <h3 class="service-title">Social Media Management</h3>
+              <p class="service-desc">
+                Brand positioning, editorial content calendars, daily community management, and visual storytelling across Instagram, LinkedIn, Facebook, and X.
+              </p>
+
+              <div class="deliverables-panel" id="deliverables-1">
+                <div class="deliverables-heading">Included Deliverables</div>
+                <ul class="deliverables-list">
+                  <li>Monthly editorial &amp; visual content calendar</li>
+                  <li>Bespoke copywriting &amp; brand tone alignment</li>
+                  <li>Proactive daily inbox &amp; comment moderation</li>
+                  <li>Monthly audience sentiment &amp; engagement audit</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="service-footer">
+              <button type="button" class="deliverables-toggle" aria-expanded="false" aria-controls="deliverables-1">
+                <span>View Deliverables</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Service 02 -->
+          <article class="service-card reveal" data-category="paid">
+            <div>
+              <div class="service-top">
+                <span class="service-number">02</span>
+                <div class="service-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <circle cx="12" cy="12" r="6"></circle>
+                    <circle cx="12" cy="12" r="2"></circle>
+                  </svg>
+                </div>
+              </div>
+              <h3 class="service-title">Social Media Marketing</h3>
+              <p class="service-desc">
+                Data-backed paid social campaigns (Meta, LinkedIn, TikTok), precision audience targeting, A/B creative testing, and conversion tracking.
+              </p>
+
+              <div class="deliverables-panel" id="deliverables-2">
+                <div class="deliverables-heading">Included Deliverables</div>
+                <ul class="deliverables-list">
+                  <li>Full-funnel Meta, LinkedIn &amp; TikTok ad architecture</li>
+                  <li>High-intent lookalike &amp; retargeting audience segments</li>
+                  <li>Structured A/B ad creative &amp; headline testing</li>
+                  <li>Pixel/CAPI attribution &amp; weekly ROAS reporting</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="service-footer">
+              <button type="button" class="deliverables-toggle" aria-expanded="false" aria-controls="deliverables-2">
+                <span>View Deliverables</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Service 03 -->
+          <article class="service-card reveal" data-category="growth">
+            <div>
+              <div class="service-top">
+                <span class="service-number">03</span>
+                <div class="service-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+                    <polyline points="16 7 22 7 22 13"></polyline>
+                  </svg>
+                </div>
+              </div>
+              <h3 class="service-title">Digital Marketing</h3>
+              <p class="service-desc">
+                Search engine visibility, local foot-traffic campaigns, landing page conversion optimization, and integrated multi-channel growth strategy.
+              </p>
+
+              <div class="deliverables-panel" id="deliverables-3">
+                <div class="deliverables-heading">Included Deliverables</div>
+                <ul class="deliverables-list">
+                  <li>Local SEO &amp; Google Business Profile dominance</li>
+                  <li>Geo-targeted campaigns for brick-and-mortar footfall</li>
+                  <li>High-converting landing page UX &amp; funnel audits</li>
+                  <li>Unified multi-channel growth roadmap</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="service-footer">
+              <button type="button" class="deliverables-toggle" aria-expanded="false" aria-controls="deliverables-3">
+                <span>View Deliverables</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         CLIENT RESULTS & TESTIMONIALS SECTION (#results)
+         ====================================================================== -->
+    <section class="section results-section" id="results">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow">CLIENT OUTCOMES</div>
+          <h2 class="section-title">Real growth for ambitious businesses.</h2>
+          <p class="section-lead">
+            From doubling six-month turnover to driving measurable store footfall and e-commerce orders, our partnerships are judged by commercial impact.
+          </p>
+        </div>
+
+        <div class="testimonials-grid">
+          <!-- Testimonial Card 1 -->
+          <article class="testimonial-card reveal">
+            <div>
+              <div class="testimonial-top">
+                <span class="metric-pill">2x Turnover in 6 Months</span>
+                <div class="star-row" aria-label="5 out of 5 stars">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                </div>
+              </div>
+              <blockquote class="testimonial-quote">
+                &ldquo;Our turnover has doubled in the last 6 months, which is an amazing start for us. We are constantly updated on progress. We couldn't be happier.&rdquo;
+              </blockquote>
+            </div>
+
+            <footer class="testimonial-author">
+              <div class="avatar-monogram" aria-hidden="true">AT</div>
+              <div>
+                <div class="author-name">Adrian Tugura</div>
+                <div class="author-sector">Grooming</div>
+              </div>
+            </footer>
+          </article>
+
+          <!-- Testimonial Card 2 -->
+          <article class="testimonial-card reveal">
+            <div>
+              <div class="testimonial-top">
+                <span class="metric-pill">Online Sales &amp; Footfall Growth</span>
+                <div class="star-row" aria-label="5 out of 5 stars">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                </div>
+              </div>
+              <blockquote class="testimonial-quote">
+                &ldquo;Our online sales have improved and we have seen an increase in foot traffic into our store. The CDM team is very responsive and we look forward to continue working with them taking our business to the next level.&rdquo;
+              </blockquote>
+            </div>
+
+            <footer class="testimonial-author">
+              <div class="avatar-monogram" aria-hidden="true">MW</div>
+              <div>
+                <div class="author-name">Michael Wallace</div>
+                <div class="author-sector">Catering</div>
+              </div>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         HOW WE WORK / PROCESS SECTION (#process)
+         ====================================================================== -->
+    <section class="section process-section" id="process">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow">HOW WE WORK</div>
+          <h2 class="section-title">A disciplined four-stage operating model.</h2>
+          <p class="section-lead">
+            No guesswork or vanity metrics—just clear commercial milestones, responsive communication, and continuous optimisation.
+          </p>
+        </div>
+
+        <div class="process-grid">
+          <div class="process-step reveal">
+            <span class="step-num">STEP 01</span>
+            <h3 class="step-title">Audit &amp; Positioning</h3>
+            <p class="step-desc">
+              We evaluate your existing digital presence, competitors, and customer acquisition bottlenecks to define clear revenue targets.
+            </p>
+          </div>
+
+          <div class="process-step reveal">
+            <span class="step-num">STEP 02</span>
+            <h3 class="step-title">Channel Strategy</h3>
+            <p class="step-desc">
+              We architect a bespoke roadmap across organic social, paid media, and local search tailored to your highest-margin offers.
+            </p>
+          </div>
+
+          <div class="process-step reveal">
+            <span class="step-num">STEP 03</span>
+            <h3 class="step-title">Launch &amp; Creative Execution</h3>
+            <p class="step-desc">
+              Our London team produces high-converting creative assets, deploys targeted campaigns, and manages daily brand engagement.
+            </p>
+          </div>
+
+          <div class="process-step reveal">
+            <span class="step-num">STEP 04</span>
+            <h3 class="step-title">Weekly Progress &amp; Scaling</h3>
+            <p class="step-desc">
+              You receive proactive weekly updates on leads, sales, and footfall as we double down on top-performing campaigns.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ABOUT CDM — CITY OF LONDON SECTION (#about)
+         ====================================================================== -->
+    <section class="section about-dark" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="reveal">
+            <div class="eyebrow">ABOUT CENTRAL DIGITAL MARKETING</div>
+            <h2 class="section-title">We are a specialist digital agency based in the City of London.</h2>
+            <p class="about-copy">
+              Modern brands don't need bloated agency layers—they need a responsive, commercially minded partner who treats every marketing pound like an investment. At Central Digital Marketing, we bridge the gap between compelling social storytelling and measurable customer acquisition.
+            </p>
+            <p class="about-copy">
+              Whether your goal is scaling online e-commerce checkout volume or driving qualified foot traffic through your physical doors, our Covent Garden team works side-by-side with you with transparent weekly reporting and rapid execution.
+            </p>
+
+            <div class="about-pillars">
+              <div>
+                <div class="pillar-title">Hands-On Partnership</div>
+                <p class="pillar-text">Direct access to your campaign strategists with rapid turnaround times.</p>
+              </div>
+              <div>
+                <div class="pillar-title">Online &amp; Offline Impact</div>
+                <p class="pillar-text">Built to grow both digital sales and local high-street footfall.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Studio Location Card with Custom Architectural Covent Garden Grid -->
+          <div class="studio-card reveal">
+            <div class="studio-map-graphic" aria-hidden="true">
+              <svg viewBox="0 0 480 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Subtle Street Grid Lines -->
+                <rect width="480" height="220" fill="#0F172A"/>
+                <g stroke="rgba(148, 163, 184, 0.16)" stroke-width="1">
+                  <line x1="0" y1="45" x2="480" y2="45"/>
+                  <line x1="0" y1="110" x2="480" y2="110"/>
+                  <line x1="0" y1="175" x2="480" y2="175"/>
+                  <line x1="80" y1="0" x2="80" y2="220"/>
+                  <line x1="240" y1="0" x2="240" y2="220"/>
+                  <line x1="400" y1="0" x2="400" y2="220"/>
+                  <!-- Diagonal London Street Arteries -->
+                  <line x1="40" y1="220" x2="290" y2="0" stroke="rgba(96, 165, 250, 0.22)" stroke-width="1.5"/>
+                  <line x1="150" y1="220" x2="420" y2="20" stroke="rgba(148, 163, 184, 0.2)" stroke-width="1.2"/>
+                </g>
+                <!-- Architectural Block Highlights -->
+                <rect x="172" y="64" width="54" height="34" rx="4" fill="rgba(29, 78, 216, 0.18)" stroke="rgba(96, 165, 250, 0.35)"/>
+                <rect x="254" y="122" width="66" height="38" rx="4" fill="rgba(255, 255, 255, 0.03)" stroke="rgba(148, 163, 184, 0.18)"/>
+                <!-- Location Beacon -->
+                <circle cx="240" cy="110" r="24" fill="rgba(29, 78, 216, 0.22)"/>
+                <circle cx="240" cy="110" r="10" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="2.5"/>
+                <!-- Coordinate Label -->
+                <rect x="258" y="96" width="136" height="28" rx="6" fill="#0B1120" stroke="rgba(255, 255, 255, 0.16)"/>
+                <text x="270" y="114" fill="#E2E8F0" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600">COVENT GARDEN WC2H</text>
+              </svg>
+            </div>
+
+            <div class="studio-card-body">
+              <span class="studio-tag">London Studio Office</span>
+              <div class="studio-address">
+                71–75, Shelton Street, Covent Garden, London, WC2H 9JQ
+              </div>
+              <div class="studio-meta">
+                United Kingdom &bull; Central London Commercial District
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         CONTACT & CONSULTATION SECTION (#contact)
+         ====================================================================== -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-grid">
+          <!-- Left Column: Direct Contact Info -->
+          <div class="reveal">
+            <div class="eyebrow">GET IN TOUCH</div>
+            <h2 class="section-title">Get in Touch</h2>
+            <p class="section-lead">
+              Reach out so we can work together to drive more customers to your products and services.
+            </p>
+
+            <div class="contact-cards">
+              <!-- Email Card with Copy Button -->
+              <div class="contact-item-card">
+                <div class="contact-item-left">
+                  <div class="contact-icon-wrap" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                      <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="contact-label">Email Us</div>
+                    <div class="contact-value">
+                      <a href="mailto:info@centraldigitalmarketing.co.uk" id="agencyEmail">info@centraldigitalmarketing.co.uk</a>
+                    </div>
+                  </div>
+                </div>
+                <button type="button" class="copy-btn" id="copyEmailBtn" aria-label="Copy email address">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  <span id="copyEmailText">Copy email</span>
+                </button>
+              </div>
+
+              <!-- Telephone Card -->
+              <div class="contact-item-card">
+                <div class="contact-item-left">
+                  <div class="contact-icon-wrap" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="contact-label">Telephone</div>
+                    <div class="contact-value">
+                      <a href="tel:02032396066">020 3239 6066</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Address Card -->
+              <div class="contact-item-card">
+                <div class="contact-item-left">
+                  <div class="contact-icon-wrap" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                      <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="contact-label">London Office</div>
+                    <div class="contact-value">
+                      71-75, Shelton Street, Covent Garden, London, WC2H 9JQ
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Consultation Inquiry Form -->
+          <div class="form-card reveal">
+            <form id="consultationForm" novalidate>
+              <h3 class="form-title">Book a Strategy Consultation</h3>
+              <p class="form-subtitle">Tell us about your business goals and we will respond within one business day.</p>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="fullName">Full Name *</label>
+                  <input class="form-control" type="text" id="fullName" name="fullName" placeholder="e.g. Sarah Jenkins" required />
+                  <div class="error-msg" id="nameError">Please enter your full name.</div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="emailAddress">Work Email *</label>
+                  <input class="form-control" type="email" id="emailAddress" name="emailAddress" placeholder="sarah@company.co.uk" required />
+                  <div class="error-msg" id="emailError">Please enter a valid email address.</div>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="phoneNumber">Phone Number</label>
+                  <input class="form-control" type="tel" id="phoneNumber" name="phoneNumber" placeholder="020 7946 0000" />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="serviceSelect">Service Needed *</label>
+                  <select class="form-control" id="serviceSelect" name="serviceSelect" required>
+                    <option value="">Select a discipline...</option>
+                    <option value="Social Media Management">Social Media Management</option>
+                    <option value="Social Media Marketing">Social Media Marketing</option>
+                    <option value="Digital Marketing">Digital Marketing</option>
+                    <option value="Full-Funnel Package">Full-Funnel Package</option>
+                  </select>
+                  <div class="error-msg" id="serviceError">Please select a service discipline.</div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="projectMessage">Project Details &amp; Goals *</label>
+                <textarea class="form-control" id="projectMessage" name="projectMessage" placeholder="Share your current growth priorities, target audience, or timeline..." required></textarea>
+                <div class="error-msg" id="messageError">Please share a brief overview of your requirements.</div>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width: 100%;">
+                Request Consultation
+              </button>
+            </form>
+
+            <!-- Instant Confirmation State -->
+            <div class="form-success" id="formSuccess" role="status" aria-live="polite">
+              <div class="success-icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </div>
+              <h3 class="form-title">Consultation Request Received</h3>
+              <p class="form-subtitle" id="successDetail" style="max-width: 400px; margin-inline: auto;">
+                Thank you. Our Covent Garden strategy team has received your inquiry and will be in touch shortly.
+              </p>
+              <button type="button" class="btn btn-secondary btn-sm" id="resetFormBtn">Send Another Inquiry</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       EXECUTIVE FOOTER
+       ======================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#" class="brand" aria-label="Central Digital Marketing">
+            <svg class="brand-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="40" height="40" rx="10" fill="#0F172A"/>
+              <path d="M16.5 13.5C13.7386 13.5 11.5 15.7386 11.5 18.5V21.5C11.5 24.2614 13.7386 26.5 16.5 26.5H18.5" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M21.5 13.5H24C26.7614 13.5 29 15.7386 29 18.5V21.5C29 24.2614 26.7614 26.5 24 26.5H21.5V13.5Z" stroke="#60A5FA" stroke-width="2.4" stroke-linejoin="round"/>
+              <circle cx="17.5" cy="20" r="1.75" fill="#1D4ED8"/>
+            </svg>
+            <div class="brand-text">
+              <span class="brand-name">Central Digital Marketing</span>
+              <span class="brand-sub">City of London</span>
+            </div>
+          </a>
+          <p class="footer-tagline">
+            A 21st century advertising agency based in Covent Garden, London—connecting customers to your brand through strategic social and digital marketing.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-heading">Navigation &amp; Services</div>
+          <ul class="footer-links">
+            <li><a href="#services">Social Media Management</a></li>
+            <li><a href="#services">Social Media Marketing</a></li>
+            <li><a href="#services">Digital Marketing</a></li>
+            <li><a href="#results">Client Results</a></li>
+            <li><a href="#process">How We Work</a></li>
+            <li><a href="#about">About CDM</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-heading">Covent Garden Studio</div>
+          <ul class="footer-contact-list">
+            <li>71–75, Shelton Street, Covent Garden, London, WC2H 9JQ</li>
+            <li><a href="tel:02032396066">020 3239 6066</a></li>
+            <li><a href="mailto:info@centraldigitalmarketing.co.uk">info@centraldigitalmarketing.co.uk</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; <span id="copyrightYear">2026</span> Central Digital Marketing. All rights reserved.</div>
+        <div>centraldigitalmarketing.co.uk &bull; London, United Kingdom</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       VANILLA JAVASCRIPT INTERACTIONS
+       ======================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Dynamic Copyright Year
+      const yearEl = document.getElementById('copyrightYear');
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+
+      // 2. Sticky Navbar Elevation on Scroll
+      const navbar = document.getElementById('navbar');
+      const handleScroll = () => {
+        if (window.scrollY > 16) {
+          navbar.classList.add('scrolled');
+        } else {
+          navbar.classList.remove('scrolled');
+        }
+      };
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      handleScroll();
+
+      // 3. Mobile Hamburger Drawer Toggle
+      const menuToggle = document.getElementById('menuToggle');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      const mobileLinks = mobileDrawer.querySelectorAll('a');
+
+      const setDrawerState = (isOpen) => {
+        mobileDrawer.classList.toggle('open', isOpen);
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+        mobileDrawer.setAttribute('aria-hidden', String(!isOpen));
+        document.body.style.overflow = isOpen ? 'hidden' : '';
+      };
+
+      menuToggle.addEventListener('click', () => {
+        const isOpen = !mobileDrawer.classList.contains('open');
+        setDrawerState(isOpen);
+      });
+
+      mobileLinks.forEach((link) => {
+        link.addEventListener('click', () => setDrawerState(false));
+      });
+
+      // 4. Service Discipline Filter Pills
+      const filterPills = document.querySelectorAll('.filter-pill');
+      const serviceCards = document.querySelectorAll('.service-card');
+
+      filterPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          filterPills.forEach((btn) => btn.classList.remove('active'));
+          pill.classList.add('active');
+
+          const selected = pill.getAttribute('data-filter');
+          serviceCards.forEach((card) => {
+            if (selected === 'all' || card.getAttribute('data-category') === selected) {
+              card.classList.remove('dimmed');
+            } else {
+              card.classList.add('dimmed');
+            }
+          });
+        });
+      });
+
+      // 5. Expandable "View Deliverables" Toggles on Service Cards
+      const deliverableToggles = document.querySelectorAll('.deliverables-toggle');
+      deliverableToggles.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const panelId = btn.getAttribute('aria-controls');
+          const panel = document.getElementById(panelId);
+          const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+
+          btn.setAttribute('aria-expanded', String(!isExpanded));
+          btn.querySelector('span').textContent = isExpanded ? 'View Deliverables' : 'Hide Deliverables';
+          panel.classList.toggle('open', !isExpanded);
+        });
+      });
+
+      // 6. One-Click "Copy Email" Micro-Button (with safe clipboard fallback)
+      const copyEmailBtn = document.getElementById('copyEmailBtn');
+      const copyEmailText = document.getElementById('copyEmailText');
+      const emailValue = 'info@centraldigitalmarketing.co.uk';
+
+      if (copyEmailBtn) {
+        copyEmailBtn.addEventListener('click', () => {
+          const tempInput = document.createElement('input');
+          tempInput.value = emailValue;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          try {
+            document.execCommand('copy');
+            copyEmailBtn.classList.add('copied');
+            copyEmailText.textContent = 'Copied';
+            setTimeout(() => {
+              copyEmailBtn.classList.remove('copied');
+              copyEmailText.textContent = 'Copy email';
+            }, 2200);
+          } catch (err) {
+            copyEmailText.textContent = 'info@centraldigitalmarketing.co.uk';
+          }
+          document.body.removeChild(tempInput);
+        });
+      }
+
+      // 7. Consultation Form Validation & Instant Confirmation State
+      const form = document.getElementById('consultationForm');
+      const formSuccess = document.getElementById('formSuccess');
+      const successDetail = document.getElementById('successDetail');
+      const resetFormBtn = document.getElementById('resetFormBtn');
+
+      const fields = [
+        { input: document.getElementById('fullName'), error: document.getElementById('nameError'), check: (v) => v.trim().length >= 2 },
+        { input: document.getElementById('emailAddress'), error: document.getElementById('emailError'), check: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) },
+        { input: document.getElementById('serviceSelect'), error: document.getElementById('serviceError'), check: (v) => v.trim() !== '' },
+        { input: document.getElementById('projectMessage'), error: document.getElementById('messageError'), check: (v) => v.trim().length >= 8 }
+      ];
+
+      fields.forEach(({ input, error, check }) => {
+        input.addEventListener('input', () => {
+          if (check(input.value)) {
+            input.classList.remove('error');
+            error.classList.remove('visible');
+          }
+        });
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        let isValid = true;
+
+        fields.forEach(({ input, error, check }) => {
+          if (!check(input.value)) {
+            input.classList.add('error');
+            error.classList.add('visible');
+            isValid = false;
+          } else {
+            input.classList.remove('error');
+            error.classList.remove('visible');
+          }
+        });
+
+        if (!isValid) return;
+
+        const clientName = document.getElementById('fullName').value.trim();
+        const chosenService = document.getElementById('serviceSelect').value;
+
+        successDetail.textContent = `Thank you, ${clientName}. Our Covent Garden team has logged your ${chosenService} inquiry and will respond within one business day.`;
+        form.style.display = 'none';
+        formSuccess.classList.add('visible');
+      });
+
+      resetFormBtn.addEventListener('click', () => {
+        form.reset();
+        formSuccess.classList.remove('visible');
+        form.style.display = 'block';
+      });
+
+      // 8. Subtle Scroll-Reveal Animations via IntersectionObserver
+      const revealElements = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+
+        revealElements.forEach((el) => observer.observe(el));
+      } else {
+        revealElements.forEach((el) => el.classList.add('is-visible'));
+      }
+    });
+  </script>
+</body>
+</html>
